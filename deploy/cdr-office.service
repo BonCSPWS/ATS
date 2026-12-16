@@ -1,0 +1,22 @@
+[Unit]
+Description=ATS Trading Office HTTPS service
+After=network.target
+
+[Service]
+Type=simple
+User=cdr-office
+Group=cdr-office
+StateDirectory=cdr-office
+StateDirectoryMode=0750
+WorkingDirectory=/var/lib/cdr-office
+ExecStart=/usr/bin/python3 -B -u -X utf8 /opt/cdr-office/office.py --db /var/lib/cdr-office/office.sqlite3 serve --bind 0.0.0.0 --port 8765 --cert /etc/cdr-office/office-cert.pem --key /etc/cdr-office/office.key
+Restart=on-failure
+RestartSec=3s
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

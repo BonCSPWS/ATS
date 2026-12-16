@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "ru.cdr.office.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["GameModeMixin", "PacketListenerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

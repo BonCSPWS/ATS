@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "cdr_office",
+  "version": "${version}",
+  "name": "АТС (ATS)",
+  "description": "Торговая контора АТС. Каталог, заказы, складской учёт и аналитика.",
+  "icon": "assets/cdr_office/textures/gui/ats.png",
+  "environment": "client",
+  "entrypoints": { "client": ["ru.cdr.office.OfficeClient"] },
+  "mixins": ["cdr_office.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "0.166.2+26.3"
+  }
+}
